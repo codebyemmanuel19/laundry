@@ -172,3 +172,11 @@ a.btn.mt { margin-top: 12px; }
   .pub { padding: 0; background: #fff; min-height: 0; }
   .pub-card { box-shadow: none; }
 }
+.shell { height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; overflow: hidden; }
+.shell-main { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.shell-main .page { min-height: 0; padding-bottom: 24px; }
+.shell-main .page.flush { padding-bottom: 12px; }
+.shell .bottom-nav { position: static; transform: none; left: auto; bottom: auto; flex: none; width: auto; max-width: none; margin: 6px 12px calc(10px + env(safe-area-inset-bottom)); }
+@media print {
+  .shell, .shell-main { height: auto; overflow: visible; }
+}

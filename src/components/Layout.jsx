@@ -1,12 +1,22 @@
-import { Outlet, NavLink } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Outlet, NavLink, useLocation } from 'react-router-dom';
 
 const cls = ({ isActive }) => 'nav-item' + (isActive ? ' active' : '');
 const svg = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true };
 
 export default function Layout() {
+  const ref = useRef(null);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    if (ref.current) ref.current.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
-    <>
-      <Outlet />
+    <div className="shell">
+      <main className="shell-main" ref={ref}>
+        <Outlet />
+      </main>
       <nav className="bottom-nav no-print">
         <NavLink to="/" end className={cls}>
           <svg {...svg}><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" /></svg>
@@ -29,6 +39,6 @@ export default function Layout() {
           Settings
         </NavLink>
       </nav>
-    </>
+    </div>
   );
 }
