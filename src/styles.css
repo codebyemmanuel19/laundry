@@ -180,3 +180,6 @@ a.btn.mt { margin-top: 12px; }
 @media print {
   .shell, .shell-main { height: auto; overflow: visible; }
 }
+
+.page { padding-top: calc(24px + env(safe-area-inset-top)); }
+.pub { padding-top: calc(20px + env(safe-area-inset-top)); }
