@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { toPng } from 'html-to-image';
 import { api } from '../api.js';
 import { naira } from '../format.js';
+import ReceiptCard from '../components/ReceiptCard.jsx';
 
 const STATUS = { received: 'Received', ready: 'Ready', collected: 'Collected', cancelled: 'Cancelled' };
 
@@ -15,12 +17,14 @@ function waNumber(phone) {
 
 export default function Receipt() {
   const { id } = useParams();
+  const cardRef = useRef(null);
   const [o, setO] = useState(null);
   const [link, setLink] = useState('');
   const [error, setError] = useState('');
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState('cash');
   const [busy, setBusy] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [msg, setMsg] = useState('');
 
   function load() {
@@ -58,6 +62,36 @@ export default function Receipt() {
     }
   }
 
+  async function shareImage() {
+    setMsg('');
+    setSharing(true);
+    try {
+      const dataUrl = await toPng(cardRef.current, {
+        pixelRatio: 2,
+        backgroundColor: '#ffffff',
+        style: { boxShadow: 'none', borderRadius: '0' },
+      });
+      const blob = await (await fetch(dataUrl)).blob();
+      const file = new File([blob], o.receipt_no + '.png', { type: 'image/png' });
+      const text = o.status === 'ready'
+        ? 'Hello ' + o.customer_name + ', your clothes are ready for collection at ' + o.business_name + '.'
+        : 'Hello ' + o.customer_name + ', here is your receipt from ' + o.business_name + '.';
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text });
+      } else {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = o.receipt_no + '.png';
+        a.click();
+        setMsg('Image saved. Open WhatsApp and attach it.');
+      }
+    } catch (e) {
+      if (e.name !== 'AbortError') setMsg('Could not create the image. Try again.');
+    } finally {
+      setSharing(false);
+    }
+  }
+
   if (error) {
     return (
       <div className="page">
@@ -68,30 +102,12 @@ export default function Receipt() {
   }
   if (!o) return <div className="page"><p className="muted">Loading...</p></div>;
 
-  const when = new Date(o.created_at).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
-  const num = waNumber(o.customer_phone);
-
-  const receiptLines = [
-    '*' + o.business_name + '*',
-    'Receipt ' + o.receipt_no,
-    when,
-    '',
-    ...o.items.map((i) => i.item_name + ' x' + i.quantity + ' - ' + naira(i.quantity * i.unit_price)),
-    '',
-    'Total: ' + naira(o.total),
-    'Paid: ' + naira(o.amount_paid),
-    o.balance > 0 ? 'Balance due: ' + naira(o.balance) : 'Fully paid. Thank you!',
-  ];
-  if (link) receiptLines.push('', 'View your receipt and track your clothes:', link);
-  const waReceipt = 'https://wa.me/' + num + '?text=' + encodeURIComponent(receiptLines.join('\n'));
-
-  const readyLines = [
+  const linkLines = [
     'Hello ' + o.customer_name + ',',
-    'Your clothes (receipt ' + o.receipt_no + ') are ready for collection at ' + o.business_name + '.',
-    o.balance > 0 ? 'Balance to pay: ' + naira(o.balance) : 'Your order is fully paid.',
+    'View your receipt and track your clothes from ' + o.business_name + ':',
+    link,
   ];
-  if (link) readyLines.push('', link);
-  const waReady = 'https://wa.me/' + num + '?text=' + encodeURIComponent(readyLines.join('\n'));
+  const waLink = 'https://wa.me/' + waNumber(o.customer_phone) + '?text=' + encodeURIComponent(linkLines.join('\n'));
 
   return (
     <div className="page">
@@ -100,35 +116,15 @@ export default function Receipt() {
         <span className={'status ' + o.status}>{STATUS[o.status]}</span>
       </header>
 
-      <div className="receipt">
-        <div className="receipt-head">
-          <div className="biz">{o.business_name}</div>
-          {o.business_address && <div className="muted small">{o.business_address}</div>}
-          {o.business_phone && <div className="muted small">{o.business_phone}</div>}
-        </div>
-        <div className="dash" />
-        <div className="row"><span className="muted">Receipt no.</span><strong>{o.receipt_no}</strong></div>
-        <div className="row"><span className="muted">Date</span><strong>{when}</strong></div>
-        <div className="row"><span className="muted">Customer</span><strong>{o.customer_name}</strong></div>
-        <div className="dash" />
-        {o.items.map((i) => (
-          <div className="row" key={i.id}>
-            <span>{i.item_name} &times; {i.quantity}</span>
-            <strong>{naira(i.quantity * i.unit_price)}</strong>
-          </div>
-        ))}
-        <div className="dash" />
-        <div className="row"><span className="muted">Subtotal</span><strong>{naira(o.subtotal)}</strong></div>
-        {o.discount > 0 && <div className="row"><span className="muted">Discount</span><strong>-{naira(o.discount)}</strong></div>}
-        <div className="row total-row"><span>Total</span><span>{naira(o.total)}</span></div>
-        <div className="row"><span className="muted">Paid</span><strong>{naira(o.amount_paid)}</strong></div>
-        {o.balance > 0 && <div className="row red"><strong>Balance due</strong><strong>{naira(o.balance)}</strong></div>}
-      </div>
+      <ReceiptCard o={o} ref={cardRef} />
 
       <div className="actions no-print">
-        <a className="btn primary" href={waReceipt} target="_blank" rel="noreferrer">Send receipt on WhatsApp</a>
-        {o.status === 'ready' && (
-          <a className="btn ready-btn" href={waReady} target="_blank" rel="noreferrer">Tell customer it is ready (WhatsApp)</a>
+        <button className="btn primary" onClick={shareImage} disabled={sharing}>
+          {sharing ? 'Preparing image...' : o.status === 'ready' ? 'Share "ready" receipt (image)' : 'Share receipt (image)'}
+        </button>
+        <div className="muted small center">Pick WhatsApp, then the customer&apos;s chat.</div>
+        {link && (
+          <a className="btn secondary" href={waLink} target="_blank" rel="noreferrer">Send link on WhatsApp instead</a>
         )}
         <button className="btn secondary" onClick={() => window.print()}>Print / Save as PDF</button>
       </div>

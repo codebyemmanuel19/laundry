@@ -116,3 +116,8 @@ input:focus, select:focus { outline: 2px solid #0B6E78; outline-offset: 1px; }
 .step.on .step-label { color: #14212B; }
 .pub-body { padding: 16px 20px 8px; }
 .pub-foot { text-align: center; color: #8A959C; font-size: 12px; padding: 8px 0 18px; }
+
+@media print {
+  .pub { padding: 0; background: #fff; min-height: 0; }
+  .pub-card { box-shadow: none; }
+}
