@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { api, logout } from '../api.js';
+import { api } from '../api.js';
 import { naira } from '../format.js';
 
 export default function Home() {
-  const nav = useNavigate();
   const [d, setD] = useState(null);
   const [shop, setShop] = useState('');
   const [error, setError] = useState('');
@@ -14,11 +12,6 @@ export default function Home() {
     api('/api/business').then((b) => setShop(b.name || '')).catch(() => {});
   }, []);
 
-  function signOut() {
-    logout();
-    nav('/login');
-  }
-
   return (
     <div className="page">
       <header className="top">
@@ -26,7 +19,6 @@ export default function Home() {
           <div className="muted small">{shop || ' '}</div>
           <h1>Today</h1>
         </div>
-        <button className="link" onClick={signOut}>Log out</button>
       </header>
 
       {error && <div className="error">{error}</div>}
