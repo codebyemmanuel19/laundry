@@ -183,3 +183,5 @@ a.btn.mt { margin-top: 12px; }
 
 .page { padding-top: calc(24px + env(safe-area-inset-top)); }
 .pub { padding-top: calc(20px + env(safe-area-inset-top)); }
+
+.shell { position: fixed; top: 0; right: 0; bottom: 0; left: 0; height: auto; margin: 0 auto; }
