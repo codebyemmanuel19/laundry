@@ -123,10 +123,6 @@ export default function Receipt() {
           {sharing ? 'Preparing image...' : o.status === 'ready' ? 'Share "ready" receipt (image)' : 'Share receipt (image)'}
         </button>
         <div className="muted small center">Pick WhatsApp, then the customer&apos;s chat.</div>
-        {link && (
-          <a className="btn secondary" href={waLink} target="_blank" rel="noreferrer">Send link on WhatsApp instead</a>
-        )}
-        <button className="btn secondary" onClick={() => window.print()}>Print / Save as PDF</button>
       </div>
 
       {o.balance > 0 && o.status !== 'cancelled' && (
