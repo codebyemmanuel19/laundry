@@ -131,3 +131,6 @@ input:focus, select:focus { outline: 2px solid #0B6E78; outline-offset: 1px; }
 .card.owing { border-color: #F3C5C0; background: #FFF6F5; }
 .card.mt { margin-top: 12px; }
 a.btn.mt { margin-top: 12px; }
+
+.ok { background: #DDF3E6; color: #14693A; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+.nav-item { font-size: 11px; }

@@ -7,6 +7,7 @@ import Receipt from './pages/Receipt.jsx';
 import Orders from './pages/Orders.jsx';
 import Customers from './pages/Customers.jsx';
 import CustomerProfile from './pages/CustomerProfile.jsx';
+import Settings from './pages/Settings.jsx';
 import PublicReceipt from './pages/PublicReceipt.jsx';
 import Layout from './components/Layout.jsx';
 
@@ -26,6 +27,7 @@ export default function App() {
         <Route path="/orders/:id" element={<Receipt />} />
         <Route path="/customers" element={<Customers />} />
         <Route path="/customers/:id" element={<CustomerProfile />} />
+        <Route path="/settings" element={<Settings />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

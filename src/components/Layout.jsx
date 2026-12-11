@@ -24,6 +24,10 @@ export default function Layout() {
           <svg {...svg}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2 .7 3.5 2.5 3.5 5.7" /></svg>
           Customers
         </NavLink>
+        <NavLink to="/settings" className={cls}>
+          <svg {...svg}><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></svg>
+          Settings
+        </NavLink>
       </nav>
     </>
   );
