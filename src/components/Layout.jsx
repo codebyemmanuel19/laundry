@@ -9,7 +9,7 @@ export default function Layout() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    if (ref.current) ref.current.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   return (

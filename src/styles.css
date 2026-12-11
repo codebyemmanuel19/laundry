@@ -185,3 +185,9 @@ a.btn.mt { margin-top: 12px; }
 .pub { padding-top: calc(20px + env(safe-area-inset-top)); }
 
 .shell { position: fixed; top: 0; right: 0; bottom: 0; left: 0; height: auto; margin: 0 auto; }
+
+.shell, .shell-main { position: static; height: auto; overflow: visible; display: block; max-width: none; margin: 0; }
+.shell-main .page { min-height: 100vh; padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.shell-main .page.flush { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+.shell .bottom-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 456px; margin: 0; }
+body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: #0A2A7A; z-index: 100; }
