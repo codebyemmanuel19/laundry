@@ -4,6 +4,9 @@ import Login from './pages/Login.jsx';
 import Home from './pages/Home.jsx';
 import NewOrder from './pages/NewOrder.jsx';
 import Receipt from './pages/Receipt.jsx';
+import Orders from './pages/Orders.jsx';
+import Customers from './pages/Customers.jsx';
+import CustomerProfile from './pages/CustomerProfile.jsx';
 import PublicReceipt from './pages/PublicReceipt.jsx';
 import Layout from './components/Layout.jsx';
 
@@ -19,7 +22,10 @@ export default function App() {
       <Route element={<Protected><Layout /></Protected>}>
         <Route path="/" element={<Home />} />
         <Route path="/new" element={<NewOrder />} />
+        <Route path="/orders" element={<Orders />} />
         <Route path="/orders/:id" element={<Receipt />} />
+        <Route path="/customers" element={<Customers />} />
+        <Route path="/customers/:id" element={<CustomerProfile />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

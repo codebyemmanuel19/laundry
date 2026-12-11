@@ -121,3 +121,13 @@ input:focus, select:focus { outline: 2px solid #0B6E78; outline-offset: 1px; }
   .pub { padding: 0; background: #fff; min-height: 0; }
   .pub-card { box-shadow: none; }
 }
+
+.search { margin-top: 4px; }
+.list { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.list-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid #E3E7E4; border-radius: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
+.lr-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.lr-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.link-arrow { font-size: 24px; color: #8A959C; }
+.card.owing { border-color: #F3C5C0; background: #FFF6F5; }
+.card.mt { margin-top: 12px; }
+a.btn.mt { margin-top: 12px; }
