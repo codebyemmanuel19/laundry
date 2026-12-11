@@ -134,3 +134,6 @@ a.btn.mt { margin-top: 12px; }
 
 .ok { background: #DDF3E6; color: #14693A; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
 .nav-item { font-size: 11px; }
+
+.toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; width: calc(100% - 32px); max-width: 420px; background: #14693A; color: #fff; padding: 14px 16px; border-radius: 14px; font-weight: 600; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); }
+.btn.saved { background: #14693A; }

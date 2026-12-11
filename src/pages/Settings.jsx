@@ -9,7 +9,7 @@ export default function Settings() {
   const [phone, setPhone] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [msg, setMsg] = useState('');
+  const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -20,10 +20,11 @@ export default function Settings() {
 
   async function save(e) {
     e.preventDefault();
-    setMsg(''); setError(''); setSaving(true);
+    setError(''); setSaving(true);
     try {
       await api('/api/business', { method: 'PUT', body: { name, address, phone } });
-      setMsg('Saved. Your receipts now show these details.');
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -38,6 +39,8 @@ export default function Settings() {
 
   return (
     <div className="page">
+      {saved && <div className="toast">{'\u2713'} Saved. Your receipts now show these details.</div>}
+
       <header className="top"><h1>Settings</h1></header>
 
       <form className="block form" onSubmit={save}>
@@ -52,8 +55,9 @@ export default function Settings() {
           <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 0803 000 0000" inputMode="tel" />
         </label>
         {error && <div className="error">{error}</div>}
-        {msg && <div className="ok">{msg}</div>}
-        <button className="btn primary full" disabled={saving || !loaded}>{saving ? 'Saving...' : 'Save details'}</button>
+        <button className={'btn primary full' + (saved ? ' saved' : '')} disabled={saving || !loaded}>
+          {saving ? 'Saving...' : saved ? 'Saved \u2713' : 'Save details'}
+        </button>
       </form>
 
       <button className="btn secondary full mt" onClick={signOut}>Sign out</button>
