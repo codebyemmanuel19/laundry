@@ -62,6 +62,11 @@ export default function Receipt() {
     }
   }
 
+  async function cancelOrder(restore) {
+    if (!restore && !window.confirm('Cancel this order? It will be removed from income and owing.')) return;
+    await setStatus(restore ? 'received' : 'cancelled');
+  }
+
   async function shareImage() {
     setMsg('');
     setSharing(true);
@@ -151,6 +156,14 @@ export default function Receipt() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="block no-print">
+        {o.status === 'cancelled' ? (
+          <button type="button" className="btn full" onClick={() => cancelOrder(true)}>Restore order</button>
+        ) : (
+          <button type="button" className="btn danger full" onClick={() => cancelOrder(false)}>Cancel order</button>
+        )}
       </div>
 
       {msg && <div className="error no-print">{msg}</div>}
