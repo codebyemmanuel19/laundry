@@ -33,7 +33,7 @@ export default function Home() {
   useEffect(() => {
     api('/api/dashboard').then(setD).catch((e) => setError(e.message));
     api('/api/business').then((b) => setShop(b.name || '')).catch(() => {});
-    api('/api/orders?limit=4').then((r) => setRecent(Array.isArray(r) ? r : r.orders || [])).catch(() => {});
+    api('/api/orders?limit=2').then((r) => setRecent(Array.isArray(r) ? r : r.orders || [])).catch(() => {});
   }, []);
 
   useEffect(() => {
