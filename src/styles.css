@@ -137,3 +137,14 @@ a.btn.mt { margin-top: 12px; }
 
 .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50; width: calc(100% - 32px); max-width: 420px; background: #14693A; color: #fff; padding: 14px 16px; border-radius: 14px; font-weight: 600; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); }
 .btn.saved { background: #14693A; }
+
+html { -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+button, a, .chip, .nav-item { touch-action: manipulation; }
+.page { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.bottom-nav { height: calc(72px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); }
+.nav-item { min-height: 56px; }
+.scroll-chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -20px 0; padding: 0 20px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.scroll-chips::-webkit-scrollbar { display: none; }
+.scroll-chips .chip { flex: none; white-space: nowrap; }
+.hero-card { transition: opacity 0.2s; }
