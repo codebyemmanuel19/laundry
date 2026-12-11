@@ -11,11 +11,16 @@ export default function Settings() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+  const [bill, setBill] = useState(null);
 
   useEffect(() => {
     api('/api/business')
       .then((b) => { setName(b.name || ''); setAddress(b.address || ''); setPhone(b.phone || ''); setLoaded(true); })
       .catch((e) => setError(e.message));
+  }, []);
+
+  useEffect(() => {
+    api('/api/billing').then(setBill).catch(() => {});
   }, []);
 
   async function save(e) {
@@ -42,6 +47,22 @@ export default function Settings() {
       {saved && <div className="toast">{'\u2713'} Saved. Your receipts now show these details.</div>}
 
       <header className="top"><h1>Settings</h1></header>
+
+      {bill && (
+        <div className={'block plan ' + bill.status}>
+          <div className="label">Your plan</div>
+          <div className="plan-title">
+            {bill.status === 'trial' && 'Free trial'}
+            {bill.status === 'paid' && 'Active'}
+            {bill.status === 'expired' && 'Trial ended'}
+          </div>
+          <div className="muted small">
+            {bill.status === 'expired'
+              ? 'Subscribe for \u20A63,000/month to keep using the app.'
+              : bill.days_left + ' day' + (bill.days_left === 1 ? '' : 's') + ' left. Then \u20A63,000/month.'}
+          </div>
+        </div>
+      )}
 
       <form className="block form" onSubmit={save}>
         <div className="label">Shop details (shown on every receipt)</div>
