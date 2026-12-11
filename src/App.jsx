@@ -4,6 +4,7 @@ import Login from './pages/Login.jsx';
 import Home from './pages/Home.jsx';
 import NewOrder from './pages/NewOrder.jsx';
 import Receipt from './pages/Receipt.jsx';
+import PublicReceipt from './pages/PublicReceipt.jsx';
 import Layout from './components/Layout.jsx';
 
 function Protected({ children }) {
@@ -14,6 +15,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/r/:token" element={<PublicReceipt />} />
       <Route element={<Protected><Layout /></Protected>}>
         <Route path="/" element={<Home />} />
         <Route path="/new" element={<NewOrder />} />

@@ -16,6 +16,7 @@ function waNumber(phone) {
 export default function Receipt() {
   const { id } = useParams();
   const [o, setO] = useState(null);
+  const [link, setLink] = useState('');
   const [error, setError] = useState('');
   const [amount, setAmount] = useState('');
   const [method, setMethod] = useState('cash');
@@ -26,6 +27,12 @@ export default function Receipt() {
     api('/api/orders/' + id).then(setO).catch((e) => setError(e.message));
   }
   useEffect(load, [id]);
+
+  useEffect(() => {
+    api('/api/orders/' + id + '/link')
+      .then((r) => setLink(window.location.origin + '/r/' + r.token))
+      .catch(() => {});
+  }, [id]);
 
   async function addPayment() {
     setMsg('');
@@ -62,7 +69,9 @@ export default function Receipt() {
   if (!o) return <div className="page"><p className="muted">Loading...</p></div>;
 
   const when = new Date(o.created_at).toLocaleString('en-NG', { dateStyle: 'medium', timeStyle: 'short' });
-  const lines = [
+  const num = waNumber(o.customer_phone);
+
+  const receiptLines = [
     '*' + o.business_name + '*',
     'Receipt ' + o.receipt_no,
     when,
@@ -73,12 +82,21 @@ export default function Receipt() {
     'Paid: ' + naira(o.amount_paid),
     o.balance > 0 ? 'Balance due: ' + naira(o.balance) : 'Fully paid. Thank you!',
   ];
-  const wa = 'https://wa.me/' + waNumber(o.customer_phone) + '?text=' + encodeURIComponent(lines.join('\n'));
+  if (link) receiptLines.push('', 'View your receipt and track your clothes:', link);
+  const waReceipt = 'https://wa.me/' + num + '?text=' + encodeURIComponent(receiptLines.join('\n'));
+
+  const readyLines = [
+    'Hello ' + o.customer_name + ',',
+    'Your clothes (receipt ' + o.receipt_no + ') are ready for collection at ' + o.business_name + '.',
+    o.balance > 0 ? 'Balance to pay: ' + naira(o.balance) : 'Your order is fully paid.',
+  ];
+  if (link) readyLines.push('', link);
+  const waReady = 'https://wa.me/' + num + '?text=' + encodeURIComponent(readyLines.join('\n'));
 
   return (
     <div className="page">
       <header className="top no-print">
-        <Link to="/" className="link">← Home</Link>
+        <Link to="/" className="link">&larr; Home</Link>
         <span className={'status ' + o.status}>{STATUS[o.status]}</span>
       </header>
 
@@ -95,20 +113,23 @@ export default function Receipt() {
         <div className="dash" />
         {o.items.map((i) => (
           <div className="row" key={i.id}>
-            <span>{i.item_name} × {i.quantity}</span>
+            <span>{i.item_name} &times; {i.quantity}</span>
             <strong>{naira(i.quantity * i.unit_price)}</strong>
           </div>
         ))}
         <div className="dash" />
         <div className="row"><span className="muted">Subtotal</span><strong>{naira(o.subtotal)}</strong></div>
-        {o.discount > 0 && <div className="row"><span className="muted">Discount</span><strong>−{naira(o.discount)}</strong></div>}
+        {o.discount > 0 && <div className="row"><span className="muted">Discount</span><strong>-{naira(o.discount)}</strong></div>}
         <div className="row total-row"><span>Total</span><span>{naira(o.total)}</span></div>
         <div className="row"><span className="muted">Paid</span><strong>{naira(o.amount_paid)}</strong></div>
         {o.balance > 0 && <div className="row red"><strong>Balance due</strong><strong>{naira(o.balance)}</strong></div>}
       </div>
 
       <div className="actions no-print">
-        <a className="btn primary" href={wa} target="_blank" rel="noreferrer">Send on WhatsApp</a>
+        <a className="btn primary" href={waReceipt} target="_blank" rel="noreferrer">Send receipt on WhatsApp</a>
+        {o.status === 'ready' && (
+          <a className="btn ready-btn" href={waReady} target="_blank" rel="noreferrer">Tell customer it is ready (WhatsApp)</a>
+        )}
         <button className="btn secondary" onClick={() => window.print()}>Print / Save as PDF</button>
       </div>
 
