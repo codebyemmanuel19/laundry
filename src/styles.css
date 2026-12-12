@@ -221,3 +221,20 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 .bill-banner { position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 480px; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 30; display: block; text-align: center; text-decoration: none; padding: 11px 14px; font-size: 14px; font-weight: 800; color: #0A2A7A; background: #E6EEFF; border-top: 1px solid #C9D9FF; }
 .bill-banner.expired { background: #D92D20; color: #fff; border-top-color: #D92D20; }
 .shell-main.has-banner { padding-bottom: 44px; }
+
+.pay2 { position: relative; overflow: hidden; padding: 22px 20px 20px; border-radius: 24px; background: linear-gradient(145deg, #0A2A7A 0%, #1650C8 55%, #2A7BFF 100%); box-shadow: 0 14px 30px rgba(22, 80, 200, 0.25); }
+.pay2::after { content: ''; position: absolute; right: -50px; top: -60px; width: 190px; height: 190px; border-radius: 50%; background: rgba(255, 255, 255, 0.07); pointer-events: none; }
+.pay2 > * { position: relative; z-index: 1; }
+.pay2-top { margin-bottom: 22px; }
+.pay2-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+.pay2-amt { font-size: 22px; }
+.pay2-bank { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); }
+.pay2-no { font-size: 30px; font-weight: 800; letter-spacing: 2.5px; margin: 12px 0 4px; font-variant-numeric: tabular-nums; }
+.pay2-name { font-size: 13px; font-weight: 600; letter-spacing: 0.6px; opacity: 0.85; text-transform: uppercase; }
+.pay2-copy { margin-top: 18px; height: 48px; padding: 0; border-radius: 14px; background: #fff; color: #0A2A7A; font-size: 15px; font-weight: 800; }
+
+.pay2-steps { margin-top: 14px; padding: 8px 18px 18px; }
+.pstep { display: flex; align-items: center; gap: 14px; padding: 13px 0; text-align: left; border-bottom: 1px solid #EEF1F7; }
+.pstep b { flex: 0 0 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #E6EEFF; color: #1650C8; font-size: 14px; font-weight: 800; }
+.pstep span { font-size: 15px; font-weight: 600; color: #0C1B3A; line-height: 1.35; }
+.pay2-wa { display: flex !important; align-items: center; justify-content: center; height: 52px; padding: 0 !important; line-height: 1 !important; margin-top: 18px; font-size: 16px; }

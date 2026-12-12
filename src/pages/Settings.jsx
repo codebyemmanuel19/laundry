@@ -92,9 +92,9 @@ export default function Settings() {
 
       {bill && (
         <div className="block pay2-steps">
-          <div className="step"><b>1</b><span>Transfer {'\u20A6'}3,000 to the account above</span></div>
-          <div className="step"><b>2</b><span>Send the proof of payment on WhatsApp</span></div>
-          <div className="step"><b>3</b><span>We add 30 days to your account</span></div>
+          <div className="pstep"><b>1</b><span>Transfer {'\u20A6'}3,000 to the account above</span></div>
+          <div className="pstep"><b>2</b><span>Send the proof of payment on WhatsApp</span></div>
+          <div className="pstep"><b>3</b><span>We add 30 days to your account</span></div>
           <a className="btn primary full mt pay2-wa" href={'https://wa.me/' + PAY.whatsapp + '?text=' + encodeURIComponent(waText)} target="_blank" rel="noreferrer">
             I have paid - send proof
           </a>
