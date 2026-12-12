@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, logout } from '../api.js';
 
+const PAY = { bank: 'YOUR BANK NAME', accName: 'YOUR ACCOUNT NAME', accNo: '0123456789', whatsapp: '2349012345678' };
+
 export default function Settings() {
   const nav = useNavigate();
   const [name, setName] = useState('');
@@ -12,6 +14,7 @@ export default function Settings() {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
   const [bill, setBill] = useState(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     api('/api/business')
@@ -61,6 +64,22 @@ export default function Settings() {
               ? 'Subscribe for \u20A63,000/month to keep using the app.'
               : bill.days_left + ' day' + (bill.days_left === 1 ? '' : 's') + ' left. Then \u20A63,000/month.'}
           </div>
+        </div>
+      )}
+
+      {bill && (
+        <div className="block paybox">
+          <div className="label">How to pay {'\u20A6'}3,000 / month</div>
+          <div className="payrow"><span>Bank</span><b>{PAY.bank}</b></div>
+          <div className="payrow"><span>Account name</span><b>{PAY.accName}</b></div>
+          <div className="payrow"><span>Account number</span><b>{PAY.accNo}</b></div>
+          <button type="button" className="btn full mt" onClick={() => { try { navigator.clipboard.writeText(PAY.accNo); } catch (e) {} setCopied(true); setTimeout(() => setCopied(false), 2000); }}>
+            {copied ? 'Copied \u2713' : 'Copy account number'}
+          </button>
+          <a className="btn primary full mt paywa" href={'https://wa.me/' + PAY.whatsapp + '?text=' + encodeURIComponent('Hello, I have paid \u20A63,000 for ' + name + '. Sending the proof now.')} target="_blank" rel="noreferrer">
+            I have paid - send proof on WhatsApp
+          </a>
+          <div className="muted small center mt">After we confirm, 30 days are added to your account.</div>
         </div>
       )}
 

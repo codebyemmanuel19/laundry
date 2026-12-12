@@ -199,3 +199,8 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 .plan .plan-title { font-size: 22px; font-weight: 800; color: #0A2A7A; margin: 2px 0 4px; }
 .plan.expired .plan-title { color: #D92D20; }
 .plan.paid .plan-title { color: #067647; }
+
+.paybox .payrow { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E7EAF1; font-size: 15px; }
+.paybox .payrow span { color: #5B6785; }
+.paybox .payrow b { text-align: right; color: #0C1B3A; }
+.paybox .paywa { display: block; text-align: center; text-decoration: none; }
