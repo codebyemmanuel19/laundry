@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, logout } from '../api.js';
 
-const PAY = { bank: 'UBA', accName: 'EMMANUEL KENNETH EMMANUEL', accNo: '2335820708', whatsapp: '2349042727249' };
+const PAY = { bank: 'UBA', accName: 'EMMANUEL KENNETH', accNo: '2335820708', whatsapp: '2349042727249' };
 
 export default function Settings() {
   const nav = useNavigate();
