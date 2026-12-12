@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { api, logout } from '../api.js';
 
 const PAY = { bank: 'UBA', accName: 'EMMANUEL KENNETH', accNo: '2335820708', whatsapp: '2349042727249' };
@@ -119,6 +119,7 @@ export default function Settings() {
       </form>
 
       <button className="btn secondary full mt" onClick={signOut}>Sign out</button>
+      <div className="legal-links"><Link to="/privacy">Privacy Policy</Link><span>{'\u00B7'}</span><Link to="/terms">Terms of Use</Link></div>
     </div>
   );
 }

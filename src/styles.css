@@ -238,3 +238,14 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 .pstep b { flex: 0 0 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #E6EEFF; color: #1650C8; font-size: 14px; font-weight: 800; }
 .pstep span { font-size: 15px; font-weight: 600; color: #0C1B3A; line-height: 1.35; }
 .pay2-wa { display: flex !important; align-items: center; justify-content: center; height: 52px; padding: 0 !important; line-height: 1 !important; margin-top: 18px; font-size: 16px; }
+
+.legal { padding-bottom: 60px; }
+.legal h1 { font-size: 28px; font-weight: 800; color: #0C1B3A; margin: 14px 0 4px; }
+.legal h2 { font-size: 17px; font-weight: 800; color: #0A2A7A; margin: 26px 0 8px; }
+.legal p, .legal li { font-size: 15px; line-height: 1.6; color: #2B3550; }
+.legal ul { padding-left: 20px; margin: 6px 0; }
+.legal li { margin-bottom: 6px; }
+.legal a { color: #1650C8; font-weight: 700; }
+.legal-links { display: flex; justify-content: center; gap: 10px; margin: 22px 0 6px; font-size: 13px; }
+.legal-links a { color: #5B6785; font-weight: 700; text-decoration: none; }
+.legal-links span { color: #9AA5BD; }

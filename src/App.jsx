@@ -1,3 +1,4 @@
+import { Privacy, Terms } from './pages/Legal.jsx';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { getToken } from './api.js';
 import Login from './pages/Login.jsx';
@@ -19,6 +20,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
       <Route path="/r/:token" element={<PublicReceipt />} />
       <Route element={<Protected><Layout /></Protected>}>
         <Route path="/" element={<Home />} />
