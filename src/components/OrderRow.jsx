@@ -15,7 +15,7 @@ export default function OrderRow({ o }) {
       <div className="or">
         <b>{naira(o.total)}</b>
         <span className={'pill ' + o.status}>{STATUS[o.status] || o.status}</span>
-        {Number(o.balance) > 0 && <span className="pill owe">Owes {naira(o.balance)}</span>}
+        {Number(o.balance) > 0 && o.status !== 'cancelled' && <span className="pill owe">Owes {naira(o.balance)}</span>}
       </div>
     </Link>
   );
