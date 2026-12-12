@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, logout } from '../api.js';
 
-const PAY = { bank: 'YOUR BANK NAME', accName: 'YOUR ACCOUNT NAME', accNo: '0123456789', whatsapp: '2349012345678' };
+const PAY = { bank: 'UBA', accName: 'EMMANUEL KENNETH EMMANUEL', accNo: '2335820708', whatsapp: '2349042727249' };
 
 export default function Settings() {
   const nav = useNavigate();
@@ -40,10 +40,18 @@ export default function Settings() {
     }
   }
 
+  function copyNo() {
+    try { navigator.clipboard.writeText(PAY.accNo); } catch (e) {}
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
   function signOut() {
     logout();
     nav('/login');
   }
+
+  const waText = 'Hello, I have paid \u20A63,000 for ' + (name || 'my shop') + '. Sending the proof now.';
 
   return (
     <div className="page">
@@ -68,18 +76,28 @@ export default function Settings() {
       )}
 
       {bill && (
-        <div className="block paybox">
-          <div className="label">How to pay {'\u20A6'}3,000 / month</div>
-          <div className="payrow"><span>Bank</span><b>{PAY.bank}</b></div>
-          <div className="payrow"><span>Account name</span><b>{PAY.accName}</b></div>
-          <div className="payrow"><span>Account number</span><b>{PAY.accNo}</b></div>
-          <button type="button" className="btn full mt" onClick={() => { try { navigator.clipboard.writeText(PAY.accNo); } catch (e) {} setCopied(true); setTimeout(() => setCopied(false), 2000); }}>
+        <div className="pay2">
+          <div className="pay2-top">
+            <span className="pay2-tag">Pay for your plan</span>
+            <span className="pay2-amt">{'\u20A6'}3,000<small>/month</small></span>
+          </div>
+          <div className="pay2-bank">{PAY.bank}</div>
+          <div className="pay2-no">{PAY.accNo}</div>
+          <div className="pay2-name">{PAY.accName}</div>
+          <button type="button" className="pay2-copy" onClick={copyNo}>
             {copied ? 'Copied \u2713' : 'Copy account number'}
           </button>
-          <a className="btn primary full mt paywa" href={'https://wa.me/' + PAY.whatsapp + '?text=' + encodeURIComponent('Hello, I have paid \u20A63,000 for ' + name + '. Sending the proof now.')} target="_blank" rel="noreferrer">
-            I have paid - send proof on WhatsApp
+        </div>
+      )}
+
+      {bill && (
+        <div className="block pay2-steps">
+          <div className="step"><b>1</b><span>Transfer {'\u20A6'}3,000 to the account above</span></div>
+          <div className="step"><b>2</b><span>Send the proof of payment on WhatsApp</span></div>
+          <div className="step"><b>3</b><span>We add 30 days to your account</span></div>
+          <a className="btn primary full mt pay2-wa" href={'https://wa.me/' + PAY.whatsapp + '?text=' + encodeURIComponent(waText)} target="_blank" rel="noreferrer">
+            I have paid - send proof
           </a>
-          <div className="muted small center mt">After we confirm, 30 days are added to your account.</div>
         </div>
       )}
 
