@@ -217,3 +217,7 @@ body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 
 .pay2-steps .step { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 15px; color: #0C1B3A; }
 .pay2-steps .step b { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #E6EEFF; color: #1650C8; display: grid; place-items: center; font-size: 14px; }
 .pay2-wa { display: block; text-align: center; text-decoration: none; }
+
+.bill-banner { position: fixed; left: 0; right: 0; margin: 0 auto; max-width: 480px; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 30; display: block; text-align: center; text-decoration: none; padding: 11px 14px; font-size: 14px; font-weight: 800; color: #0A2A7A; background: #E6EEFF; border-top: 1px solid #C9D9FF; }
+.bill-banner.expired { background: #D92D20; color: #fff; border-top-color: #D92D20; }
+.shell-main.has-banner { padding-bottom: 44px; }
